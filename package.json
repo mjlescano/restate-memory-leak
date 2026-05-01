@@ -1,0 +1,8 @@
+{
+  "name": "restate-memory-leak",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ]
+}

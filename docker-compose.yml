@@ -1,0 +1,27 @@
+services:
+  restate:
+    image: docker.restate.dev/restatedev/restate:1.6.1
+    container_name: restate-leak-restate
+    ports:
+      - "8080:8080" # ingress
+      - "9070:9070" # admin
+    environment:
+      RESTATE_LOG_FILTER: warn
+
+  service:
+    image: oven/bun:1.3.12-alpine
+    container_name: restate-leak-service
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["bun", "run", "packages/service/src/index.ts"]
+    environment:
+      RESTATE_INGRESS: http://restate:8080
+      RESTATE_ADMIN: http://restate:9070
+      SERVICE_HOST: service
+      N: "500"
+    ports:
+      - "9090:9090"
+      - "9091:9091"
+    depends_on:
+      - restate
